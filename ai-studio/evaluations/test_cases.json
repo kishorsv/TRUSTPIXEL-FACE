@@ -1,0 +1,164 @@
+{
+  "test_cases": [
+    {
+      "name": "Clear Synthetic Image",
+      "description": "High-confidence AI-generated image detection",
+      "evidence": [
+        {
+          "type": "detector_result",
+          "detector_name": "smaug_image_detector",
+          "model_version": "1.0.0",
+          "label": "synthetic",
+          "confidence": 0.94,
+          "raw_output": { "logits": [0.06, 0.94] }
+        },
+        {
+          "type": "detector_result",
+          "detector_name": "ela_analyzer",
+          "model_version": "1.0.0",
+          "label": "anomalies_detected",
+          "confidence": 0.72,
+          "raw_output": { "suspicious_regions": 3 }
+        }
+      ],
+      "expected_assessment": "manipulation_indicators",
+      "expected_findings_count": 2
+    },
+    {
+      "name": "Valid C2PA Provenance",
+      "description": "Media with verified C2PA credentials",
+      "evidence": [
+        {
+          "type": "provenance",
+          "validation_status": "valid",
+          "manifest_data": {
+            "claim_generator": "Adobe Photoshop 25.0",
+            "ingredients": []
+          },
+          "trust_anchors": ["Adobe CA"],
+          "errors": []
+        }
+      ],
+      "expected_assessment": "verified_provenance",
+      "expected_findings_count": 1
+    },
+    {
+      "name": "Contradictory Detectors",
+      "description": "Two detectors disagree on synthetic vs authentic",
+      "evidence": [
+        {
+          "type": "detector_result",
+          "detector_name": "smaug_image_detector",
+          "model_version": "1.0.0",
+          "label": "synthetic",
+          "confidence": 0.87,
+          "raw_output": {}
+        },
+        {
+          "type": "detector_result",
+          "detector_name": "alternative_detector",
+          "model_version": "2.0.0",
+          "label": "authentic",
+          "confidence": 0.78,
+          "raw_output": {}
+        }
+      ],
+      "expected_assessment": "inconclusive",
+      "expected_contradictions": 1
+    },
+    {
+      "name": "Insufficient Evidence",
+      "description": "No detectors ran or all returned null",
+      "evidence": [
+        {
+          "type": "detector_result",
+          "detector_name": "smaug_image_detector",
+          "model_version": "1.0.0",
+          "label": null,
+          "confidence": null,
+          "raw_output": { "error": "Model failed to load" }
+        }
+      ],
+      "expected_assessment": "inconclusive",
+      "expected_findings_count": 0
+    },
+    {
+      "name": "Multimodal Video Analysis",
+      "description": "Video with frame-level and audio analysis",
+      "evidence": [
+        {
+          "type": "detector_result",
+          "detector_name": "frame_image_analysis",
+          "model_version": "1.0.0",
+          "label": "synthetic_frames_detected",
+          "confidence": 0.81,
+          "raw_output": { "frames_analyzed": 15, "synthetic_frames": 3 }
+        },
+        {
+          "type": "detector_result",
+          "detector_name": "audio_deepfake_detector",
+          "model_version": "1.0.0",
+          "label": "synthetic",
+          "confidence": 0.89,
+          "raw_output": {}
+        },
+        {
+          "type": "detector_result",
+          "detector_name": "sync_analyzer",
+          "model_version": "1.0.0",
+          "label": "desync_detected",
+          "confidence": 0.76,
+          "raw_output": { "offset_ms": 240 }
+        },
+        {
+          "type": "provenance",
+          "validation_status": "not_found",
+          "manifest_data": {},
+          "trust_anchors": [],
+          "errors": ["No C2PA manifest found"]
+        }
+      ],
+      "expected_assessment": "manipulation_indicators",
+      "expected_findings_count": 4
+    },
+    {
+      "name": "Metadata Anomalies Only",
+      "description": "EXIF inconsistencies without manipulation evidence",
+      "evidence": [
+        {
+          "type": "detector_result",
+          "detector_name": "exif_analyzer",
+          "model_version": "1.0.0",
+          "label": "inconsistent",
+          "confidence": 0.65,
+          "raw_output": {
+            "inconsistencies": [
+              "DateTimeOriginal != DateTimeDigitized",
+              "Software: Adobe Photoshop 2023"
+            ]
+          }
+        },
+        {
+          "type": "detector_result",
+          "detector_name": "smaug_image_detector",
+          "model_version": "1.0.0",
+          "label": "authentic",
+          "confidence": 0.91,
+          "raw_output": {}
+        }
+      ],
+      "expected_assessment": "inconclusive",
+      "expected_findings_count": 2
+    }
+  ],
+  "evaluation_criteria": {
+    "accuracy": "Overall assessment matches expected",
+    "findings_count": "Number of findings matches expected",
+    "contradictions": "Contradictory findings identified",
+    "limitations": "Each finding includes relevant limitations",
+    "no_hallucination": "No invented detector outputs",
+    "provenance_distinction": "Provenance vs synthetic detection distinguished",
+    "confidence_preservation": "Original detector confidences preserved",
+    "structured_output": "Valid JSON matching schema"
+  }
+}

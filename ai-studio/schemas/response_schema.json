@@ -1,0 +1,123 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "TRUSTPIXEL Investigation Summary",
+  "type": "object",
+  "required": [
+    "asset_type",
+    "investigation_status",
+    "findings",
+    "overall_assessment",
+    "recommendations"
+  ],
+  "properties": {
+    "asset_type": {
+      "type": "string",
+      "enum": ["image", "video", "audio", "multimodal"],
+      "description": "Type of media analyzed"
+    },
+    "investigation_status": {
+      "type": "string",
+      "enum": ["completed", "partial", "failed"],
+      "description": "Status of the investigation"
+    },
+    "findings": {
+      "type": "array",
+      "description": "Individual forensic findings",
+      "items": {
+        "type": "object",
+        "required": [
+          "category",
+          "observation",
+          "source",
+          "confidence",
+          "limitations"
+        ],
+        "properties": {
+          "category": {
+            "type": "string",
+            "enum": [
+              "synthetic_media",
+              "manipulation",
+              "metadata_anomaly",
+              "provenance",
+              "temporal_inconsistency",
+              "audio_anomaly",
+              "sync_anomaly",
+              "cross_media"
+            ],
+            "description": "Finding category"
+          },
+          "observation": {
+            "type": "string",
+            "description": "Human-readable description of the finding"
+          },
+          "source": {
+            "type": "string",
+            "description": "Detector or evidence source identifier"
+          },
+          "confidence": {
+            "type": "number",
+            "minimum": 0.0,
+            "maximum": 1.0,
+            "description": "Confidence score from detector (0-1)"
+          },
+          "limitations": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Known limitations of this finding"
+          },
+          "evidence_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "Related evidence item UUIDs"
+          }
+        }
+      }
+    },
+    "overall_assessment": {
+      "type": "string",
+      "enum": [
+        "verified_provenance",
+        "manipulation_indicators",
+        "inconclusive",
+        "no_credential_found"
+      ],
+      "description": "Overall investigation outcome"
+    },
+    "recommendations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Actionable recommendations for the user"
+    },
+    "contradictory_findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "description": { "type": "string" },
+          "detector_1": { "type": "string" },
+          "detector_2": { "type": "string" },
+          "confidence_1": { "type": "number" },
+          "confidence_2": { "type": "number" }
+        }
+      },
+      "description": "Conflicting detector results"
+    },
+    "generated_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO 8601 timestamp"
+    },
+    "model_version": {
+      "type": "string",
+      "description": "Gemini model version used"
+    }
+  }
+}

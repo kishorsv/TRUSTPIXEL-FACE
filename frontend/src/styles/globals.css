@@ -1,0 +1,332 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-bg-primary: #080D1B;
+    --color-bg-secondary: #111A2E;
+    --color-bg-tertiary: #1A2A4A;
+  }
+
+  * {
+    @apply border-deep-800;
+  }
+
+  html {
+    @apply scroll-smooth;
+  }
+
+  body {
+    @apply bg-midnight-950 text-white font-sans antialiased;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  }
+
+  ::selection {
+    @apply bg-electric-600/30 text-white;
+  }
+
+  ::-webkit-scrollbar {
+    @apply w-2 h-2;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-midnight-950;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-deep-700 rounded-full hover:bg-deep-600;
+  }
+
+  ::-webkit-scrollbar-corner {
+    @apply bg-midnight-950;
+  }
+
+  /* Focus styles */
+  *:focus-visible {
+    @apply outline-none ring-2 ring-electric-500 ring-offset-2 ring-offset-midnight-950;
+  }
+}
+
+@layer components {
+  /* Glass panel */
+  .glass-panel {
+    @apply bg-glass-dark backdrop-blur-xl border border-glass-border rounded-2xl shadow-glass;
+  }
+
+  .glass-panel-light {
+    @apply bg-glass backdrop-blur-xl border border-glass-border rounded-2xl shadow-glass;
+  }
+
+  .glass-panel-strong {
+    @apply bg-glass-dark backdrop-blur-2xl border border-glass-borderStrong rounded-2xl shadow-glass-lg;
+  }
+
+  /* Buttons */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl font-medium text-body-sm transition-all duration-300 ease-expo focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-midnight-950 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-primary {
+    @apply btn bg-electric-600 text-white hover:bg-electric-500 active:bg-electric-700 focus-visible:ring-electric-500 shadow-[0_4px_20px_rgba(57,135,255,0.3)] hover:shadow-[0_6px_30px_rgba(57,135,255,0.4)];
+  }
+
+  .btn-secondary {
+    @apply btn bg-deep-800 text-white border border-deep-600 hover:bg-deep-700 active:bg-deep-600 focus-visible:ring-deep-500;
+  }
+
+  .btn-ghost {
+    @apply btn bg-transparent text-deep-300 hover:bg-deep-800 hover:text-white active:bg-deep-700 focus-visible:ring-deep-500;
+  }
+
+  .btn-danger {
+    @apply btn bg-coral-600 text-white hover:bg-coral-500 active:bg-coral-700 focus-visible:ring-coral-500 shadow-[0_4px_20px_rgba(234,88,12,0.3)];
+  }
+
+  .btn-success {
+    @apply btn bg-emerald-600 text-white hover:bg-emerald-500 active:bg-emerald-700 focus-visible:ring-emerald-500;
+  }
+
+  .btn-outline {
+    @apply btn border-2 border-electric-500 text-electric-400 hover:bg-electric-500/10 active:bg-electric-500/20 focus-visible:ring-electric-500;
+  }
+
+  .btn-sm {
+    @apply px-3 py-1.5 text-body-xs gap-1.5;
+  }
+
+  .btn-lg {
+    @apply px-7 py-3.5 text-body-md gap-2.5;
+  }
+
+  .btn-icon {
+    @apply btn p-2.5;
+  }
+
+  /* Inputs */
+  .input {
+    @apply w-full px-4 py-3 bg-deep-900/50 border border-deep-700 rounded-xl text-white placeholder-deep-500 transition-all duration-200 focus:border-electric-500 focus:ring-2 focus:ring-electric-500/20 focus:bg-deep-900;
+  }
+
+  .input-error {
+    @apply border-coral-500 focus:border-coral-500 focus:ring-coral-500/20;
+  }
+
+  .label {
+    @apply block text-body-sm font-medium text-deep-300 mb-2;
+  }
+
+  /* Cards */
+  .card {
+    @apply glass-panel p-6 transition-all duration-300 hover:border-glass-borderStrong hover:shadow-glass-lg;
+  }
+
+  .card-interactive {
+    @apply card cursor-pointer hover:scale-[1.01] active:scale-[0.99];
+  }
+
+  /* Badges */
+  .badge {
+    @apply inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-caption font-medium;
+  }
+
+  .badge-primary {
+    @apply badge bg-electric-500/20 text-electric-300 border border-electric-500/30;
+  }
+
+  .badge-success {
+    @apply badge bg-emerald-500/20 text-emerald-300 border border-emerald-500/30;
+  }
+
+  .badge-warning {
+    @apply badge bg-amber-500/20 text-amber-300 border border-amber-500/30;
+  }
+
+  .badge-danger {
+    @apply badge bg-coral-500/20 text-coral-300 border border-coral-500/30;
+  }
+
+  .badge-neutral {
+    @apply badge bg-deep-700 text-deep-300 border border-deep-600;
+  }
+
+  .badge-info {
+    @apply badge bg-violet-500/20 text-violet-300 border border-violet-500/30;
+  }
+
+  /* Status indicators */
+  .status-dot {
+    @apply w-2 h-2 rounded-full;
+  }
+
+  .status-dot-processing {
+    @apply status-dot bg-electric-500 animate-pulse;
+  }
+
+  .status-dot-completed {
+    @apply status-dot bg-emerald-500;
+  }
+
+  .status-dot-failed {
+    @apply status-dot bg-coral-500;
+  }
+
+  .status-dot-queued {
+    @apply status-dot bg-deep-500;
+  }
+
+  /* Tables */
+  .table-container {
+    @apply overflow-x-auto rounded-xl border border-deep-800;
+  }
+
+  .table {
+    @apply w-full text-left text-body-sm;
+  }
+
+  .table th {
+    @apply px-4 py-3 bg-deep-900/50 text-deep-400 font-medium text-caption uppercase tracking-wider border-b border-deep-800;
+  }
+
+  .table td {
+    @apply px-4 py-3 border-b border-deep-800/50;
+  }
+
+  .table tr:last-child td {
+    @apply border-b-0;
+  }
+
+  .table tbody tr {
+    @apply transition-colors hover:bg-deep-900/30;
+  }
+
+  /* Progress bars */
+  .progress-bar {
+    @apply h-2 bg-deep-800 rounded-full overflow-hidden;
+  }
+
+  .progress-fill {
+    @apply h-full bg-gradient-to-r from-electric-500 to-violet-500 rounded-full transition-all duration-500 ease-expo;
+  }
+
+  /* Tabs */
+  .tab {
+    @apply px-4 py-2.5 text-body-sm font-medium text-deep-400 hover:text-white transition-colors relative;
+  }
+
+  .tab-active {
+    @apply tab text-white;
+  }
+
+  .tab-active::after {
+    @apply content-[''] absolute bottom-0 left-0 right-0 h-0.5 bg-gradient-to-r from-electric-500 to-violet-500 rounded-t-full;
+  }
+
+  /* Tooltips */
+  .tooltip {
+    @apply absolute z-50 px-3 py-2 bg-deep-900 border border-deep-600 rounded-lg text-body-xs text-deep-300 shadow-glass-lg pointer-events-none opacity-0 invisible transition-all duration-200;
+  }
+
+  .tooltip-visible {
+    @apply opacity-100 visible;
+  }
+
+  /* Animations */
+  .animate-in {
+    animation: fadeIn 0.5s ease-out forwards;
+  }
+
+  .stagger-1 { animation-delay: 50ms; }
+  .stagger-2 { animation-delay: 100ms; }
+  .stagger-3 { animation-delay: 150ms; }
+  .stagger-4 { animation-delay: 200ms; }
+  .stagger-5 { animation-delay: 250ms; }
+  .stagger-6 { animation-delay: 300ms; }
+
+  /* Loading skeletons */
+  .skeleton {
+    @apply bg-gradient-to-r from-deep-800 via-deep-700 to-deep-800 bg-[length:200%_100%] animate-shimmer rounded-xl;
+  }
+
+  .skeleton-text {
+    @apply h-4 skeleton;
+  }
+
+  .skeleton-title {
+    @apply h-6 w-3/4 skeleton;
+  }
+
+  .skeleton-card {
+    @apply h-48 skeleton rounded-2xl;
+  }
+
+  /* Scrollbar hide */
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Text gradient */
+  .text-gradient {
+    @apply bg-gradient-to-r from-electric-400 via-violet-400 to-electric-400 bg-clip-text text-transparent;
+  }
+
+  .text-gradient-primary {
+    @apply bg-gradient-to-r from-electric-400 to-violet-400 bg-clip-text text-transparent;
+  }
+
+  /* Border gradient */
+  .border-gradient {
+    @apply relative before:absolute before:inset-0 before:rounded-[inherit] before:bg-gradient-to-r before:from-electric-500 before:to-violet-500 before:-z-10 before:opacity-0 hover:before:opacity-100 transition-opacity duration-300;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .animation-delay-100 {
+    animation-delay: 100ms;
+  }
+
+  .animation-delay-200 {
+    animation-delay: 200ms;
+  }
+
+  .animation-delay-300 {
+    animation-delay: 300ms;
+  }
+
+  .animation-delay-400 {
+    animation-delay: 400ms;
+  }
+
+  .animation-delay-500 {
+    animation-delay: 500ms;
+  }
+}
+
+/* Print styles for reports */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  body {
+    @apply bg-white text-black;
+  }
+
+  .glass-panel,
+  .glass-panel-dark {
+    @apply bg-white border border-gray-200 shadow-none;
+  }
+}
